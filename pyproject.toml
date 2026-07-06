@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "raglab"
+version = "0.0.1"
+description = "A modular, research-grade Retrieval-Augmented Generation framework built from scratch."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Hoang Anh Song" }]
+keywords = ["rag", "retrieval-augmented-generation", "information-retrieval", "nlp", "research"]
+
+# The core framework depends ONLY on the standard library + numpy.
+# Every concrete backend (FAISS, OpenAI, sentence-transformers, ...) is an
+# OPTIONAL dependency so that the framework stays lightweight and each
+# experiment installs only what it needs. See [project.optional-dependencies].
+dependencies = [
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+# --- embeddings / models ---
+openai = ["openai>=1.0"]
+hf = ["sentence-transformers>=3.0", "torch>=2.2"]
+# --- vector stores ---
+faiss = ["faiss-cpu>=1.8"]
+chroma = ["chromadb>=0.5"]
+qdrant = ["qdrant-client>=1.9"]
+# --- sparse / hybrid retrieval ---
+bm25 = ["rank-bm25>=0.2.2"]
+# --- loaders ---
+pdf = ["pypdf>=4.0"]
+# --- experiment tracking / evaluation ---
+eval = ["scikit-learn>=1.4", "pandas>=2.2"]
+# --- development ---
+dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.5", "mypy>=1.10"]
+# convenience meta-extra
+all = [
+    "raglab[openai,hf,faiss,chroma,qdrant,bm25,pdf,eval]",
+]
+
+[project.urls]
+Homepage = "https://github.com/"
+Documentation = "https://github.com/"
+
+[tool.hatch.build.targets.wheel]
+packages = ["raglab"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "D"]
+ignore = ["D203", "D213"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Experiment artifacts (keep the framework, not the runs)
+experiments/
+runs/
+*.index
+*.faiss
+.chroma/
+qdrant_storage/
+
+# Datasets are usually large / licensed — track manifests, not raw data
+datasets/**
+!datasets/.gitkeep
+!datasets/**/README.md
+!datasets/**/*.manifest.json
+
+# Secrets
+.env
+*.key
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
